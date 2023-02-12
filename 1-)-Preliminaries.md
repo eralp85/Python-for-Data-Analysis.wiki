@@ -84,7 +84,7 @@ Data files and related material for each chapter are hosted as a git repository 
 
 http://github.com/pydata/pydata-book
 
-## Import Conventions
+# Import Conventions
 
 The Python community has adopted a number of naming conventions for commonlyused modules:
 import numpy as np
