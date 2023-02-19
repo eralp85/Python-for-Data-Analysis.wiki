@@ -393,3 +393,71 @@ array([[ 0. , 0.5433, 0. , 1.2792],
 
 ### Fancy Indexing
 
+Fancy indexing is a term adopted by NumPy to describe indexing using integer arrays.
+
+In [102]: arr
+
+Out[102]: 
+
+array([[ 0., 0., 0., 0.],
+ [ 1., 1., 1., 1.],
+ [ 2., 2., 2., 2.],
+ [ 3., 3., 3., 3.],
+ [ 4., 4., 4., 4.],
+ [ 5., 5., 5., 5.],
+ [ 6., 6., 6., 6.],
+ [ 7., 7., 7., 7.]])
+
+To select out a subset of the rows in a particular order, you can simply pass a list or
+ndarray of integers specifying the desired order:
+
+In [103]: arr[[4, 3, 0, 6]]
+
+Out[103]: 
+
+array([[ 4., 4., 4., 4.],
+ [ 3., 3., 3., 3.],
+ [ 0., 0., 0., 0.],
+ [ 6., 6., 6., 6.]])
+
+Passing multiple index arrays does something slightly different; it selects a 1D array of elements corresponding to each tuple of indices:
+
+In [106]: arr
+
+Out[106]: 
+array([[ 0, 1, 2, 3],
+ [ 4, 5, 6, 7],
+ [ 8, 9, 10, 11],
+ [12, 13, 14, 15],
+ [16, 17, 18, 19],
+ [20, 21, 22, 23],
+ [24, 25, 26, 27],
+ [28, 29, 30, 31]])
+
+In [107]: arr[[1, 5, 7, 2], [0, 3, 1, 2]]
+
+Out[107]: array([ 4, 23, 29, 10])
+
+Take a moment to understand what just happened: the elements (1, 0), (5, 3), (7,
+1), and (2, 2) were selected.
+
+The behavior of fancy indexing in this case is a bit different
+from what some users might have expected (myself included), which is the rectangular
+region formed by selecting a subset of the matrix’s rows and columns. Here is one way
+to get that:
+
+In [108]: arr[[1, 5, 7, 2]][:, [0, 3, 1, 2]]
+
+Out[108]: 
+    array([[ 4, 7, 5, 6],
+           [20, 23, 21, 22],
+            [28, 31, 29, 30],
+           [ 8, 11, 9, 10]])
+
+Keep in mind that fancy indexing, unlike slicing, always copies the data into a new array.
+
+
+
+
+
+
