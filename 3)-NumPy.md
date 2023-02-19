@@ -456,8 +456,54 @@ Out[108]:
 
 Keep in mind that fancy indexing, unlike slicing, always copies the data into a new array.
 
+### Transposing Arrays and Swapping Axes
 
+Transposing is a special form of reshaping which similarly returns a view on the underlying data without copying anything. 
 
+Arrays have the transpose method and also the special T attribute:
+
+In [110]: arr = np.arange(15).reshape((3, 5))
+
+In [111]: arr 
+
+Out[111]:  
+array([[ 0, 1, 2, 3, 4],  
+       [ 5, 6, 7, 8, 9], 
+       [10, 11, 12, 13, 14]]) 
+
+In [112]: arr.T
+Out[112]: 
+ array([[ 0, 5, 10], 
+        [ 1, 6, 11], 
+        [ 2, 7, 12], 
+        [ 3, 8, 13], 
+        [ 4, 9, 14]])
+
+Simple transposing with .T is just a special case of swapping axes. ndarray has the
+method _**swapaxes**_ which takes a pair of axis numbers:
+
+In [118]: arr 
+Out[118]: 
+array([[[ 0, 1, 2, 3], 
+        [ 4, 5, 6, 7]], 
+       [[ 8, 9, 10, 11], 
+        [12, 13, 14, 15]]]) 
+
+In [119]: arr.swapaxes(1, 2)
+Out[119]:
+ array([[[ 0, 4], 
+         [ 1, 5], 
+         [ 2, 6], 
+         [ 3, 7], 
+
+        [[ 8, 12], 
+         [ 9, 13], 
+         [10, 14], 
+         [11, 15]]])
+
+**swapaxes** similarly returns a view on the data without making a copy.
+
+##  Universal Functions: Fast Element-wise Array Functions
 
 
 
